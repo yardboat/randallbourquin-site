@@ -75,7 +75,6 @@ export default async function Home() {
                 <FrameLoop frames={stills.map((s) => frame(s, true))} alt={p.title} sizes="(max-width: 860px) 100vw, 60vw" eager={k === 0} />
               </Out>
               <div className="txt">
-                <p className="label meta"><span>{n2(i)}</span> {p.client}</p>
                 <h2><Out href={p.external ?? `/work/${p.slug}`} external={!!p.external}>{copy?.wall ?? p.title}</Out></h2>
                 <p className="teaser">{copy?.teaser}</p>
                 <p className="label proof">{ex.award ?? p.tag}</p>

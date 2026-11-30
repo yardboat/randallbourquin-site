@@ -80,8 +80,6 @@ html:has(.v2)::after { display: none; } /* no paper grain on the front page: cle
 .v2-ticks { position: absolute; left: 14px; bottom: 14px; display: flex; gap: 4px; }
 .v2-ticks i { width: 18px; height: 2px; background: rgba(255, 255, 255, .45); }
 .v2-ticks i.on { background: #fff; }
-.v2-lead .meta { margin: 0; color: var(--dim); }
-.v2-lead .meta span { color: var(--accent); margin-right: 10px; }
 .v2-lead h2 { margin: 0; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(40px, 5.2vw, 96px); line-height: 0.93; }
 .v2-lead h2 a { text-decoration: none; }
 .v2-lead h2 a:hover { color: var(--accent); }
@@ -97,8 +95,7 @@ html:has(.v2)::after { display: none; } /* no paper grain on the front page: cle
 .v2-index { position: relative; padding: clamp(40px, 6vw, 96px) var(--gutter) clamp(32px, 4vw, 56px); }
 .v2-index > h2 { margin: 0 0 14px; font-weight: 400; color: var(--dim); }
 .v2-index ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
-.v2-index li a { display: grid; grid-template-columns: 44px minmax(0, 5fr) minmax(0, 3fr) minmax(0, 3fr) 28px; column-gap: 16px; align-items: baseline; padding: 14px 0 12px; border-bottom: 1px solid var(--rule); text-decoration: none; transition: color 160ms ease, padding 380ms var(--ease), opacity 200ms ease; }
-.v2-index .n { color: var(--accent); font-size: 11px; }
+.v2-index li a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 3fr) 28px; column-gap: 16px; align-items: baseline; padding: 14px 0 12px; border-bottom: 1px solid var(--rule); text-decoration: none; transition: color 160ms ease, padding 380ms var(--ease), opacity 200ms ease; }
 .v2-index .thumb { display: none; }
 .v2-index .t { font-family: var(--display); text-transform: uppercase; font-size: clamp(26px, 3.1vw, 52px); line-height: 1; }
 .v2-index .c, .v2-index .k { color: var(--dim); font-size: 11px; }
@@ -150,14 +147,13 @@ html:has(.v2)::after { display: none; } /* no paper grain on the front page: cle
   .v2-lead { display: flex; flex-direction: column; align-items: stretch; gap: 20px; }
   .v2-lead.flip .media { order: 0; }
   .v2-lead h2 { font-size: clamp(40px, 12vw, 64px); }
-  .v2-index li a { grid-template-columns: 24px 72px 1fr; row-gap: 2px; align-items: center; }
+  .v2-index li a { grid-template-columns: 72px 1fr; row-gap: 2px; align-items: center; }
   .v2-index .thumb { display: block; grid-row: span 2; aspect-ratio: 4 / 3; border-radius: 3px; overflow: hidden; background: var(--c, #ccc); }
   .v2-index .thumb img { width: 100%; height: 100%; object-fit: cover; color: transparent; }
-  .v2-index .n { grid-row: span 2; }
   .v2-index .t { align-self: end; }
   .v2-index .k { align-self: start; }
   .v2-index .c { display: none; }
-  .v2-index .k { grid-column: 3; }
+  .v2-index .k { grid-column: 2; }
   .v2-index .arr { display: none; }
   .v2-philo { display: block; }
   .v2-philo ol { columns: 1; margin: 24px 0; }

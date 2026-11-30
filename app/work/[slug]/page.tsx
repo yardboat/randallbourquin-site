@@ -49,8 +49,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const leadFromStill = !!videos.length && !raw[0] && !!images[0] && fallback === images[0];
   const gallery = videos.length ? (leadFromStill ? images.slice(1) : images) : images.slice(1);
   const [lead, ...more] = videos;
-  const caption = indexCopy[p.slug]?.caption;
-  const scope = caption && caption !== p.tag ? caption : null;
   // The award says it better: drop any part of the proof line the award already carries (e.g. "Silver Clio").
   const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   const proof = p.tag
@@ -90,30 +88,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         ) : null}
 
         <section className="c-body" data-reveal>
-          <dl className="c-side label">
-            <div>
-              <dt>Client</dt>
-              <dd>{p.client}</dd>
-            </div>
-            {scope ? (
-              <div>
-                <dt>Scope</dt>
-                <dd>{scope}</dd>
-              </div>
-            ) : null}
-            {videos.length ? (
-              <div>
-                <dt>Films</dt>
-                <dd>{videos.length}</dd>
-              </div>
-            ) : null}
-            {gallery.length ? (
-              <div>
-                <dt>Stills</dt>
-                <dd>{gallery.length}</dd>
-              </div>
-            ) : null}
-          </dl>
           <div className="c-copy">
             {p.body.map((t, k) => (
               <p key={k}>{t}</p>
@@ -135,7 +109,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
         {more.length ? (
           <section className="c-media" aria-label="More films" data-reveal>
-            <h2 className="c-kicker label">More film</h2>
             <div className={`c-grid${more.length > 1 ? " two" : ""}`}>
               {more.map((v, k) => (
                 <div key={v.id}>
@@ -149,7 +122,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
         {gallery.length ? (
           <section className="c-media" aria-label="Stills" data-reveal>
-            <h2 className="c-kicker label">Stills</h2>
             <div className={`c-grid${gallery.length > 1 ? " two" : ""}`}>
               {gallery.map((src, k) => (
                 <span key={src} className={`c-shot${src.endsWith("#scope") ? " scope" : ""}`} style={{ ["--c" as string]: p.color }}>
@@ -169,7 +141,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
         {x.press?.length ? (
           <section className="c-press" aria-label="Press" data-reveal>
-            <h2 className="c-kicker label">In the press</h2>
             <ul>
               {x.press.map((pr) => (
                 <li key={pr.url}>

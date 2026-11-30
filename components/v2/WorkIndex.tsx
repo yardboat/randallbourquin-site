@@ -32,7 +32,6 @@ export default function WorkIndex({ rows }: { rows: Row[] }) {
         {rows.map((r, i) => (
           <li key={r.href}>
             <Out href={r.href} external={r.external} onMouseEnter={() => setOn(i)} onFocus={() => setOn(i)}>
-              <span className="label n">{r.n}</span>
               <span className="thumb" style={{ ["--c" as string]: r.color }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {r.src && <img src={r.src} alt="" loading="lazy" className={r.scope ? "scope" : ""} />}
