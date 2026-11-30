@@ -58,7 +58,7 @@ export const extras: Record<string, Extras> = {
   },
 
   "gold-peak-golden-hour-lens": {
-    videos: [{ provider: "vimeo", id: "1019740977", label: "Case film" }],
+    videos: [{ provider: "vimeo", id: "1019740977" }],
     quote: {
       text: "This is a fun product that people might not have known they wanted.",
       by: "Print+Promo",
